@@ -52,8 +52,9 @@ button.pri:disabled{box-shadow:none}
 @keyframes cnt{from{--n:0}}
 .cnt{counter-reset:n var(--n);animation:cnt 1s ease-out both}.cnt::before{content:counter(n)}
 @media (prefers-reduced-motion:reduce){.cnt{animation:none!important}}
+.modes{display:flex;gap:8px;margin:6px 0 10px}.modebtn{flex:1;text-align:center;padding:10px 6px;border-radius:14px;background:var(--card);color:var(--fg);border:2px solid var(--line);line-height:1.4}.modebtn b{display:block;font-size:15px}.modebtn small{font-size:11px;color:var(--mut)}.modebtn.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}.mbadge{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc)}
 </style></head><body><main id="app"></main>
-<div class="meta" style="text-align:center;padding:0 0 24px">📸 写真はゲーム終了の約1時間後(終了しない場合は12時間後)に自動で削除されます<br><a href="https://www.youtube.com/@OctoJPstreamer" target="_blank" rel="noopener" style="color:var(--acc)">▶ YouTube</a> ・ <a href="https://x.com/octo_JPstreamer" target="_blank" rel="noopener" style="color:var(--acc)">𝕏 (旧Twitter)</a> ・ <a href="https://ko-fi.com/big_octopus" target="_blank" rel="noopener" style="color:var(--acc)">🙏 投げ銭する</a><br><a href="legal.html" target="_blank" rel="noopener" style="color:var(--acc)">利用規約・プライバシーポリシー</a><br>画面の版: 2026-10-31 k</div>
+<div class="meta" style="text-align:center;padding:0 0 24px">📸 写真はゲーム終了の約1時間後(終了しない場合は12時間後)に自動で削除されます<br><a href="https://www.youtube.com/@OctoJPstreamer" target="_blank" rel="noopener" style="color:var(--acc)">▶ YouTube</a> ・ <a href="https://x.com/octo_JPstreamer" target="_blank" rel="noopener" style="color:var(--acc)">𝕏 (旧Twitter)</a> ・ <a href="https://ko-fi.com/big_octopus" target="_blank" rel="noopener" style="color:var(--acc)">🙏 投げ銭する</a><br><a href="legal.html" target="_blank" rel="noopener" style="color:var(--acc)">利用規約・プライバシーポリシー</a><br>画面の版: 2026-10-31 l</div>
 <script src="config.js"></script>
 <script src="settings.js"></script>
 <script src="themes.js"></script>
@@ -68,9 +69,9 @@ const FX=Object.assign({drumMs:2900,up:70,big:90,sad:50,fall:30},CFG.fx);
 const sb=supabase.createClient('https://fcrsgxcmcgkvogjttdar.supabase.co','sb_publishable_qQslyhZGP5kF0OZ_mlGdKg_PKk0c2b4');
 const $=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ERR={'need more players':'2人以上で開始できます','room not found':'合言葉の部屋が見つかりません','room full':'この部屋は満員です','host only':'幹事だけができる操作です','round already open':'いまのラウンドを先に公開してください','round closed':'時間切れです','already submitted':'このラウンドは投稿済みです','daily limit':'本日のAI採点の上限に達しました','scoring failed':'採点に失敗しました。もう一度どうぞ','not a member':'ルームに参加していません'};
+const ERR={'need more players':'2人以上で開始できます','room not found':'合言葉の部屋が見つかりません','room full':'この部屋は満員です','host only':'幹事だけができる操作です','round already open':'いまのラウンドを先に公開してください','round closed':'時間切れです','already submitted':'このラウンドは投稿済みです','daily limit':'本日のAI採点の上限に達しました','scoring failed':'採点に失敗しました。もう一度どうぞ','not a member':'ルームに参加していません','mode locked':'ラウンド開始後はモードを変えられません'};
 let me=null,roomId=localStorage.getItem('room'),D={},urls={},sig='',sigB='',msg='',busy=false,timer=null;
-const draft={theme:'',secs:120,code:new URLSearchParams(location.search).get('r')||'',nick:localStorage.getItem('nick')||'',avatar:localStorage.getItem('avatar')||'🙂'};
+const draft={mode:'normal',theme:'',secs:120,code:new URLSearchParams(location.search).get('r')||'',nick:localStorage.getItem('nick')||'',avatar:localStorage.getItem('avatar')||'🙂'};
 draft.code=draft.code.toUpperCase();if(draft.code)roomId=null;let editing=false;
 const CHARA={name:CH.name},EMO=['😱','😕','😐','🙂','😍'];
 const fb=(el,k)=>{if(!el.dataset.t){el.dataset.t=1;el.src=`chara-${k}.png`;return}const s=document.createElement('span');s.className='emo';s.textContent=EMO[k-1];el.replaceWith(s)};
@@ -261,10 +262,13 @@ function render(force){
   app.innerHTML=(msg?`<div class="toast">${esc(msg)}</div>`:'')+(roomId&&D.room?roomView():home());bind();
 }
 const picker=()=>`<div class="pick">${AV.map(a=>`<button type="button" class="avb ${a===draft.avatar?'on':''}" data-a="${a}">${a}</button>`).join('')}</div>`;
+const MODES={normal:{ic:'📷',name:'通常',desc:'その場で撮った写真で勝負'},special:{ic:'🖼',name:'スペシャル',desc:'アルバムの写真もOK'}};
+const modeOf=m=>MODES[m]||MODES.normal;
+const modePick=()=>`<div class="meta">ゲームの種類</div><div class="modes">${Object.keys(MODES).map(k=>`<button type="button" class="modebtn${draft.mode===k?' on':''}" data-m="${k}"><b>${MODES[k].ic} ${MODES[k].name}</b><small>${MODES[k].desc}</small></button>`).join('')}</div>`;
 const nameIn=()=>`<input id="nick" placeholder="ニックネーム(12文字まで)" maxlength="12" value="${esc(draft.nick)}">`;
 const CONSENT='<div class="meta" style="margin:0 0 8px;font-size:12px">参加・作成すると、<a href="legal.html#terms" target="_blank" rel="noopener" style="color:var(--acc)">利用規約</a>と<a href="legal.html#privacy" target="_blank" rel="noopener" style="color:var(--acc)">プライバシーポリシー</a>(写真がAIに送られることを含む)に同意したものとみなします</div>';
 const home=()=>draft.code?`<h1 class="t">${LOGO}${HB}</h1><div class="steps"><span><b>📸</b>お題の写真を撮る</span><i>▶</i><span><b>🤖</b>AIが採点</span><i>▶</i><span><b>🏆</b>順位を発表</span></div><div class="card"><div class="meta">🎉 ルーム <b>${esc(draft.code)}</b> に招待されました</div><b>アバターと名前を決めよう</b>${picker()}${nameIn()}${CONSENT}<button class="pri" id="jn"></button><button class="sm" id="other" style="margin:8px 0 0">別のルームを作る/参加する</button></div>`
-:`<h1 class="t">${LOGO}${HB}</h1><div class="steps"><span><b>📸</b>お題の写真を撮る</span><i>▶</i><span><b>🤖</b>AIが採点</span><i>▶</i><span><b>🏆</b>順位を発表</span></div><div class="card"><b>あなたの名前</b>${picker()}${nameIn()}</div><div class="card">${CONSENT}<button class="pri" id="mk"></button></div><div class="card"><div class="meta">友達のルームに入る</div><input id="code" placeholder="合言葉(4文字)" maxlength="4" value="" style="text-transform:uppercase"><button class="pri" id="jn"></button></div>`;
+:`<h1 class="t">${LOGO}${HB}</h1><div class="steps"><span><b>📸</b>お題の写真を撮る</span><i>▶</i><span><b>🤖</b>AIが採点</span><i>▶</i><span><b>🏆</b>順位を発表</span></div><div class="card"><b>あなたの名前</b>${picker()}${nameIn()}</div><div class="card">${modePick()}${CONSENT}<button class="pri" id="mk"></button></div><div class="card"><div class="meta">友達のルームに入る</div><input id="code" placeholder="合言葉(4文字)" maxlength="4" value="" style="text-transform:uppercase"><button class="pri" id="jn"></button></div>`;
 const THEMES=window.THEME_LIST||[{name:'おすすめ',items:['今この場でいちばん丸いもの','赤いもの','いちばん驚いた顔','今日を象徴するもの','乾杯の瞬間','ミニチュアに見えるもの']}];
 let cat=0,sug=null;
 function pick(){const used=new Set((D.rounds||[]).map(r=>r.theme)),all=THEMES[cat].items,pool=all.filter(t=>!used.has(t)),x=(pool.length?pool:all).slice();
@@ -279,14 +283,14 @@ function roomView(){
   let h=`<h1 class="t">${LOGO}${HB}</h1><div class="meta">ルーム <b>${R.code}</b> ・ ${D.players.length}人<button class="sm" id="sndb">${snd()?'🔊':'🔇'}</button><button class="sm" id="prof">名前・アバターを変更</button><button class="sm" id="leave">退出</button></div>`+(editing?`<div class="card"><b>名前とアバターを変更</b>${picker()}${nameIn()}<button class="pri" id="saveprof">保存</button></div>`:'');
   if(R.status==='finished')return h+`<div class="card"><b>🎉 最終結果</b>${totals()}<button class="pri" id="shrf" style="margin-top:8px">📤 結果をシェア</button></div>`;
   if(!cur){
-    h+=`<div class="card"><div class="meta">この合言葉かQRで友達を招待</div><div class="code">${R.code}</div><div id="qr"></div><div style="display:flex;gap:8px;margin:10px 0"><button class="pri" id="cplink" style="flex:1">🔗 招待リンクをコピー</button>${navigator.share?'<button class="pri" id="shlink" style="flex:1;background:var(--card);color:var(--acc);border:2px solid var(--acc);box-shadow:none">📤 共有</button>':''}</div>
+    h+=`<div class="card"><div class="meta"><span class="mbadge">${modeOf(R.mode).ic} ${modeOf(R.mode).name}モード</span>　この合言葉かQRで友達を招待</div><div class="code">${R.code}</div><div id="qr"></div><div style="display:flex;gap:8px;margin:10px 0"><button class="pri" id="cplink" style="flex:1">🔗 招待リンクをコピー</button>${navigator.share?'<button class="pri" id="shlink" style="flex:1;background:var(--card);color:var(--acc);border:2px solid var(--acc);box-shadow:none">📤 共有</button>':''}</div>
     <div>${D.players.map(p=>`<span class="chip">${av(p.avatar)} ${esc(p.nickname)}${p.user_id===me?'(あなた)':''}</span>`).join('')}</div></div>`;
     return h+(host?`<div class="card"><b>最初のお題</b>${form('ラウンド開始')}</div>`:'<div class="card meta">幹事がお題を決めるのを待っています…</div>');
   }
   const mine=D.subs.find(s=>s.round_id===cur.id&&s.user_id===me);
   if(cur.status==='open'){
     h+=`<div class="card"><div class="meta">ラウンド${cur.no} ・ 残り <b id="cd"></b>${D.prog?` ・ <b>${D.prog.answered}/${D.prog.total}人</b>回答済み`:''}</div><div class="theme">${esc(cur.theme)}</div></div>`;
-    h+=mine?'<div class="card">✅ 投稿しました。結果発表を待ちましょう!</div>':`<input type="file" id="pic" accept="image/*" capture hidden><input type="file" id="pic2" accept="image/*" hidden><button class="pri big" id="shot" ${busy?'disabled':''}>📷 撮って投稿</button><button class="pri big" id="album" style="margin-top:10px;background:var(--card);color:var(--acc);border:2px solid var(--acc);box-shadow:none" ${busy?'disabled':''}>🖼 アルバムから選ぶ</button>`;
+    h+=mine?'<div class="card">✅ 投稿しました。結果発表を待ちましょう!</div>':`<input type="file" id="pic" accept="image/*" capture hidden>${R.mode==='special'?'<input type="file" id="pic2" accept="image/*" hidden>':''}<div class="meta" style="text-align:center;margin-bottom:6px"><span class="mbadge">${modeOf(R.mode).ic} ${modeOf(R.mode).name}モード</span> ${R.mode==='special'?'アルバムの写真もOK':'その場で撮った写真で勝負!'}</div><button class="pri big" id="shot" ${busy?'disabled':''}>📷 撮って投稿</button>${R.mode==='special'?`<button class="pri big" id="album" style="margin-top:10px;background:var(--card);color:var(--acc);border:2px solid var(--acc);box-shadow:none" ${busy?'disabled':''}>🖼 アルバムから選ぶ</button>`:''}`;
     return h+(host?`<div class="card"><div class="meta">${D.prog?(D.prog.answered>=D.prog.total?'全員が投稿しました!':`あと${D.prog.total-D.prog.answered}人が未投稿です`):'全員が投稿したら公開します'}</div><button class="pri" id="rv">結果を公開する</button></div>`:'');
   }
   const subs=D.subs.filter(s=>s.round_id===cur.id).sort((a,b)=>b.score-a.score);
@@ -317,7 +321,8 @@ function bind(){
   const on=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
   [['#nick','nick'],['#code','code'],['#theme','theme'],['#secs','secs']].forEach(([s,k])=>{const e=$(s);if(e)e.oninput=e.onchange=()=>{draft[k]=k==='code'?e.value.toUpperCase():e.value;sync()}});
   const cur=D.rounds&&D.rounds[D.rounds.length-1];
-  on('#mk',()=>{const n=draft.nick.trim();if(!n)return;localStorage.setItem('nick',n);localStorage.setItem('avatar',draft.avatar);act(async()=>{roomId=await rpc('create_room',{p_nick:n,p_avatar:draft.avatar});localStorage.setItem('room',roomId)})});
+  on('#mk',()=>{const n=draft.nick.trim();if(!n)return;localStorage.setItem('nick',n);localStorage.setItem('avatar',draft.avatar);act(async()=>{roomId=await rpc('create_room',{p_nick:n,p_avatar:draft.avatar});localStorage.setItem('room',roomId);if(draft.mode!=='normal')await rpc('set_room_mode',{p_room:roomId,p_mode:draft.mode})})});
+  document.querySelectorAll('.modebtn').forEach(b=>b.onclick=()=>{draft.mode=b.dataset.m;document.querySelectorAll('.modebtn').forEach(x=>x.classList.toggle('on',x===b))});
   on('#jn',()=>{const n=draft.nick.trim();if(!n||!draft.code)return;localStorage.setItem('nick',n);localStorage.setItem('avatar',draft.avatar);act(async()=>{roomId=await rpc('join_room',{p_code:draft.code,p_nick:n,p_avatar:draft.avatar});localStorage.setItem('room',roomId);draft.code='';history.replaceState(null,'',location.pathname)})});
   on('#other',()=>{draft.code='';render(true)});
   on('#prof',()=>{editing=!editing;render(true)});
