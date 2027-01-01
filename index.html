@@ -67,9 +67,27 @@ button.pri:disabled{box-shadow:none;text-shadow:none}
 .card.r2{border-color:#bffaf4}.card.r3{border-color:#ffb3f5;box-shadow:0 0 14px var(--m)}
 #qr img,#qr canvas{background:#fff;padding:8px;border-radius:8px}
 svg.logo{filter:drop-shadow(0 0 5px var(--t)) drop-shadow(0 0 14px var(--t));overflow:visible}
+/* ---- 採点クンの動きとエフェクト ---- */
+.cw{position:relative}.cw img,.cw .emo{animation-delay:var(--d)!important}
+.cw i{position:absolute;pointer-events:none;font-style:normal;animation-delay:var(--d)!important}
+.m-hi img,.m-hi .emo{animation:bounce 1.2s infinite}
+.m-mid img,.m-mid .emo{animation:sway 2.4s ease-in-out infinite}
+.m-low img,.m-low .emo{animation:tilt 4s ease-in-out infinite;transform-origin:50% 90%}
+.cw i:nth-of-type(1){left:-6px;top:-8px}.cw i:nth-of-type(2){right:-6px;top:4px}.cw i:nth-of-type(3){left:2px;top:44px}
+.m-hi i{color:#ffe45c;font-size:20px;text-shadow:0 0 8px #ffc933;animation:twinkle 1.2s infinite}
+.m-mid i{color:#2ff0dc;font-size:20px;text-shadow:0 0 8px #2ff0dc;animation:note 2.4s infinite}
+.m-low i{width:3px;height:26px;border-radius:2px;background:linear-gradient(#8d7bd8,transparent);animation:gloom 2s infinite}
+.m-low i:nth-of-type(1){left:12px;top:-8px}.m-low i:nth-of-type(2){left:34px;right:auto;top:-12px}.m-low i:nth-of-type(3){left:56px;top:-8px}
+@keyframes sway{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+@keyframes tilt{0%,100%{transform:none}45%,70%{transform:rotate(16deg)}}
+@keyframes twinkle{0%,100%{opacity:.1;transform:scale(.5)}50%{opacity:1;transform:scale(1.2) rotate(20deg)}}
+@keyframes note{0%{opacity:0;transform:translateY(10px)}40%{opacity:1}100%{opacity:0;transform:translateY(-18px) rotate(15deg)}}
+@keyframes gloom{0%{opacity:0;transform:translateY(-4px)}50%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+.cw i:nth-of-type(2){animation-name:twinkle;translate:0 0}.m-mid i:nth-of-type(2){animation-name:note}.m-low i:nth-of-type(2){animation-name:gloom}
+@media (prefers-reduced-motion:reduce){.cw img,.cw .emo,.cw i{animation:none!important}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap"></head><body><main id="app"></main>
-<div class="meta" style="text-align:center;padding:0 0 24px">📸 写真はゲーム終了の約24時間後(終了しない場合は作成の約36時間後)に自動で削除されます<br><a href="https://www.youtube.com/@OctoJPstreamer" target="_blank" rel="noopener" style="color:var(--acc)">▶ YouTube</a> ・ <a href="https://x.com/octo_JPstreamer" target="_blank" rel="noopener" style="color:var(--acc)">𝕏 (旧Twitter)</a> ・ <a href="https://ko-fi.com/big_octopus" target="_blank" rel="noopener" style="color:var(--acc)">🙏 投げ銭する</a><br><a href="legal.html" target="_blank" rel="noopener" style="color:var(--acc)">利用規約・プライバシーポリシー</a><br>画面の版: 2027-01-01 a</div>
+<div class="meta" style="text-align:center;padding:0 0 24px">📸 写真はゲーム終了の約24時間後(終了しない場合は作成の約36時間後)に自動で削除されます<br><a href="https://www.youtube.com/@OctoJPstreamer" target="_blank" rel="noopener" style="color:var(--acc)">▶ YouTube</a> ・ <a href="https://x.com/octo_JPstreamer" target="_blank" rel="noopener" style="color:var(--acc)">𝕏 (旧Twitter)</a> ・ <a href="https://ko-fi.com/big_octopus" target="_blank" rel="noopener" style="color:var(--acc)">🙏 投げ銭する</a><br><a href="legal.html" target="_blank" rel="noopener" style="color:var(--acc)">利用規約・プライバシーポリシー</a><br>画面の版: 2027-01-01 b</div>
 <script src="config.js"></script>
 <script src="settings.js"></script>
 <script src="themes.js"></script>
@@ -90,6 +108,9 @@ const draft={mode:'normal',theme:'',secs:120,code:new URLSearchParams(location.s
 draft.code=draft.code.toUpperCase();if(draft.code)roomId=null;let editing=false;
 const CHARA={name:CH.name},EMO=['😱','😕','😐','🙂','😍'];
 const fb=(el,k)=>{if(!el.dataset.t){el.dataset.t=1;el.src=`chara-${k}.png`;return}const s=document.createElement('span');s.className='emo';s.textContent=EMO[k-1];el.replaceWith(s)};
+// キャラの動きとエフェクト(70点以上 / 50点以上 / 50点未満)
+const mood=sc=>sc>=70?'m-hi':sc>=50?'m-mid':'m-low';
+const fxHtml=sc=>(sc>=70?['✦','✦','✦']:sc>=50?['♪','♫','♪']:['','','']).map(t=>`<i aria-hidden="true">${t}</i>`).join('');
 const faceImg=sc=>{const b=CH.bands,k=sc>=b[0]?5:sc>=b[1]?4:sc>=b[2]?3:sc>=b[3]?2:1;return `<img src="${CH.dir}chara-${k}.png" alt="" onerror="fb(this,${k})">`};
 const AV=CFG.avatars||['🐱','🐶','🐰','🦊','🐼','🐸','🐵','🦁','🐧','🐙','🦄','🍺','🍕','🎸','🌸','👻'];
 const av=a=>a&&a.startsWith('img:')?`<img class="av" src="avatars/${esc(a.slice(4))}.png" alt="">`:`<span class="av">${esc(a||'🙂')}</span>`;
@@ -315,7 +336,7 @@ function roomView(){
     const vs=D.votes.filter(v=>v.submission_id===s.id),y=vs.filter(v=>v.value===1).length,n=vs.length-y,m=(vs.find(v=>v.user_id===me)||{}).value,own=s.user_id===me;
     return `<div class="card r${i<3?i+1:0}" id="rk${i}">${i===0?'<div class="crown">👑</div>':''}<img class="ph" src="${urls[s.image_path]||''}" alt="">
     <div class="row" style="margin-top:8px"><span><b class="rk">${['🥇','🥈','🥉'][i]||''}${i+1}位</b> ${ava(s.user_id)} ${esc(name(s.user_id))}</span><span class="score" style="text-align:right">${(REV&&Date.now()<fxUntil&&i===REV.n-1)?'<span class="cnt" style="--n:'+s.score+'" aria-label="'+s.score+'"></span>':s.score}<small> 点</small></span></div>
-    <div class="judge ${Date.now()<fxUntil&&(!REV||i===REV.n-1)?(s.score>=FX.up?'fx-up':s.score<FX.fall?'fx-down':''):''}"><div>${faceImg(s.score)}<div class="meta" style="text-align:center">${esc(CHARA.name)}</div></div><div class="bubble">${esc(s.comment)}</div></div>
+    <div class="judge ${mood(s.score)}" style="--d:-${Date.now()%12000}ms"><div class="cw">${faceImg(s.score)}${fxHtml(s.score)}<div class="meta" style="text-align:center">${esc(CHARA.name)}</div></div><div class="bubble">${esc(s.comment)}</div></div>
     <div class="row vote"><button class="y ${m===1?'on':''}" data-s="${s.id}" data-v="1" ${own?'disabled':''}>👍 納得 ${y}</button><button class="n ${m===-1?'on':''}" data-s="${s.id}" data-v="-1" ${own?'disabled':''}>👎 不満 ${n}</button></div><div style="text-align:right"><button class="sm shr" data-s="${s.id}" data-r="${i+1}">📤 シェア</button></div></div>`}).join('')||'<div class="card meta">投稿がありませんでした</div>';
     if(REV&&REV.rid===cur.id&&!REV.done)return h+'<div class="card meta" style="text-align:center">発表中…</div><div style="height:70vh"></div>';
     if(subs.length)h+='<div class="card"><button id="gifb">🎞 このお題をGIFで保存</button></div>';
