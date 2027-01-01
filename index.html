@@ -53,8 +53,23 @@ button.pri:disabled{box-shadow:none}
 .cnt{counter-reset:n var(--n);animation:cnt 1s ease-out both}.cnt::before{content:counter(n)}
 @media (prefers-reduced-motion:reduce){.cnt{animation:none!important}}
 .modes{display:flex;gap:8px;margin:6px 0 10px}.modebtn{flex:1;text-align:center;padding:10px 6px;border-radius:14px;background:var(--card);color:var(--fg);border:2px solid var(--line);line-height:1.4}.modebtn b{display:block;font-size:15px}.modebtn small{font-size:11px;color:var(--mut)}.modebtn.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}.mbadge{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc)}
-</style></head><body><main id="app"></main>
-<div class="meta" style="text-align:center;padding:0 0 24px">📸 写真はゲーム終了の約24時間後(終了しない場合は作成の約36時間後)に自動で削除されます<br><a href="https://www.youtube.com/@OctoJPstreamer" target="_blank" rel="noopener" style="color:var(--acc)">▶ YouTube</a> ・ <a href="https://x.com/octo_JPstreamer" target="_blank" rel="noopener" style="color:var(--acc)">𝕏 (旧Twitter)</a> ・ <a href="https://ko-fi.com/big_octopus" target="_blank" rel="noopener" style="color:var(--acc)">🙏 投げ銭する</a><br><a href="legal.html" target="_blank" rel="noopener" style="color:var(--acc)">利用規約・プライバシーポリシー</a><br>画面の版: 2026-10-31 n</div>
+/* ---- ネオン見た目(2027-01-01 a) この下を消すと色と形は元に戻る ---- */
+:root{--bg:#0c2429;--fg:#f4ffff;--mut:#a9cdd0;--card:#102f36;--line:#3d7880;--acc:#ff6ad5;--ok:#2b8a3e;--ng:#c92a2a;--m:#f23cf0;--t:#2ff0dc;color-scheme:dark}
+body{background:repeating-linear-gradient(90deg,#0c2429 0 22px,#12333a 22px 30px,#081a1e 30px 34px) fixed;background-color:var(--bg)}
+.card{border:2px solid #bffaf4;box-shadow:0 0 10px rgba(47,240,220,.55),inset 0 0 10px rgba(47,240,220,.2)}
+button,input,select{border-width:2px}
+button.pri,button.pri:active:not(:disabled){background:var(--card);border:3px solid #fff;color:#fff;text-shadow:0 0 8px var(--m),0 0 16px var(--m);box-shadow:0 0 8px 2px var(--m),0 0 20px 3px var(--m),inset 0 0 10px var(--m)}
+button.pri:disabled{box-shadow:none;text-shadow:none}
+.theme{color:#fff;text-shadow:0 0 8px var(--t),0 0 20px var(--t)}
+.score,.code{color:#fff;text-shadow:0 0 8px var(--m),0 0 18px var(--m)}
+.cat.on,.toast{background:var(--acc);color:#1a0620}
+.card.r1{border-color:#ffe08a;box-shadow:0 0 10px 2px #ffc933,0 0 26px #ffc933,inset 0 0 12px rgba(255,201,51,.5)}
+.card.r2{border-color:#bffaf4}.card.r3{border-color:#ffb3f5;box-shadow:0 0 14px var(--m)}
+#qr img,#qr canvas{background:#fff;padding:8px;border-radius:8px}
+svg.logo{filter:drop-shadow(0 0 5px var(--t)) drop-shadow(0 0 14px var(--t));overflow:visible}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap"></head><body><main id="app"></main>
+<div class="meta" style="text-align:center;padding:0 0 24px">📸 写真はゲーム終了の約24時間後(終了しない場合は作成の約36時間後)に自動で削除されます<br><a href="https://www.youtube.com/@OctoJPstreamer" target="_blank" rel="noopener" style="color:var(--acc)">▶ YouTube</a> ・ <a href="https://x.com/octo_JPstreamer" target="_blank" rel="noopener" style="color:var(--acc)">𝕏 (旧Twitter)</a> ・ <a href="https://ko-fi.com/big_octopus" target="_blank" rel="noopener" style="color:var(--acc)">🙏 投げ銭する</a><br><a href="legal.html" target="_blank" rel="noopener" style="color:var(--acc)">利用規約・プライバシーポリシー</a><br>画面の版: 2027-01-01 a</div>
 <script src="config.js"></script>
 <script src="settings.js"></script>
 <script src="themes.js"></script>
@@ -131,14 +146,14 @@ function revealFx(rid){
     step();
   },FX.drumMs)}
 const HB='<button class="sm" id="help" style="float:right;font-size:13px">📖 遊び方</button>';
-const LOGO='<img class="logo" src="logo.png" alt="お題フォト" onerror="this.replaceWith(document.createTextNode(\'📷 お題フォト\'))">';
+const LOGO='<svg class="logo" viewBox="0 0 334 196" role="img" aria-label="コレトッテ!" font-family="Dela Gothic One, sans-serif"><g><text x="167" y="88" text-anchor="middle" font-size="82" fill="#0c2429" stroke="#2ff0dc" stroke-width="15" stroke-linejoin="round">コレ</text><text x="167" y="88" text-anchor="middle" font-size="82" fill="#0c2429" stroke="#0c2429" stroke-width="9" stroke-linejoin="round">コレ</text><text x="167" y="88" text-anchor="middle" font-size="82" fill="#0c2429" stroke="#eaffff" stroke-width="3.5" stroke-linejoin="round">コレ</text></g><g><text x="167" y="176" text-anchor="middle" font-size="76" fill="#0c2429" stroke="#2ff0dc" stroke-width="15" stroke-linejoin="round">トッテ!</text><text x="167" y="176" text-anchor="middle" font-size="76" fill="#0c2429" stroke="#0c2429" stroke-width="9" stroke-linejoin="round">トッテ!</text><text x="167" y="176" text-anchor="middle" font-size="76" fill="#0c2429" stroke="#eaffff" stroke-width="3.5" stroke-linejoin="round">トッテ!</text></g></svg>';
   const DEFAULT_RULES={title:'📖 遊び方',steps:[{icon:'📷',title:'お題の写真を撮る',text:'幹事が出したお題に合う写真を、制限時間内に撮って投稿します。'},{icon:'🤖',title:'AIが採点',text:'AI審査員が点数とコメントを付けます。'},{icon:'👍',title:'納得か不満か投票',text:'結果発表のあと、採点に投票しよう。'}],notes:[]};
 function showRules(){
   if($('.help'))return;
   const R=window.RULES||DEFAULT_RULES,o=document.createElement('div');o.className='help';
   o.innerHTML=`<div class="card"><h1 style="margin:0 0 8px">${esc(R.title)}</h1>${R.steps.map((s,i)=>`<div style="margin:12px 0"><b>${esc(s.icon||'')} ${i+1}. ${esc(s.title)}</b><div style="font-size:14px">${esc(s.text)}</div></div>`).join('')}${(R.notes||[]).length?`<hr style="border:0;border-top:1px solid var(--line)"><b>ポイント</b><ul style="padding-left:20px;margin:6px 0">${R.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}<button class="pri" id="hx">閉じる</button></div>`;
   o.onclick=e=>{if(e.target===o||e.target.id==='hx')o.remove()};document.body.appendChild(o)}
-const FF='"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif',C={bg:'#faf8f4',fg:'#1d1b18',acc:'#e8590c',mut:'#6f6a62',card:'#ffffff'};
+const FF='"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif',C={bg:'#0c2429',fg:'#f4ffff',acc:'#ff6ad5',mut:'#a9cdd0',card:'#102f36'};
 const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
 const rpath=(x,a,b,w,hh,r)=>{x.beginPath();x.roundRect?x.roundRect(a,b,w,hh,r):x.rect(a,b,w,hh)};
 function lines(x,t,mw,max){const L=[];let l='';for(const ch of t){if(x.measureText(l+ch).width>mw){L.push(l);l=ch}else l+=ch}if(l)L.push(l);if(L.length>max){L.length=max;L[max-1]=L[max-1].slice(0,-1)+'…'}return L}
@@ -157,7 +172,7 @@ async function cardSub(s,rank){
   x.fillStyle=C.acc;x.font='bold 140px '+FF;x.fillText(String(s.score),60,1160);const sw=x.measureText(String(s.score)).width;
   x.font='bold 48px '+FF;x.fillText('点',70+sw,1160);x.textAlign='right';x.fillStyle=C.fg;x.fillText(rank+'位',1020,1160);x.textAlign='left';
   if(img)x.drawImage(img,60,1200,170,170);else{x.font='120px '+FF;x.fillStyle=C.fg;x.fillText(EMO[k-1],70,1320)}
-  x.fillStyle=C.card;rpath(x,250,1200,770,170,24);x.fill();x.strokeStyle='#e6e1d8';x.lineWidth=3;x.stroke();
+  x.fillStyle=C.card;rpath(x,250,1200,770,170,24);x.fill();x.strokeStyle='#3d7880';x.lineWidth=3;x.stroke();
   x.fillStyle=C.fg;x.font='36px '+FF;lines(x,s.comment,720,3).forEach((t,i)=>x.fillText(t,275,1255+i*50));
   x.fillStyle=C.mut;x.font='32px '+FF;x.fillText(avTxt(pl(s.user_id).avatar)+(pl(s.user_id).nickname||'')+'  ・  審査員: '+CH.name,60,1420);
   return c}
@@ -167,7 +182,7 @@ function cardFinal(){
   x.fillStyle=C.bg;x.fillRect(0,0,1080,H);x.fillStyle=C.acc;x.fillRect(0,0,1080,16);
   x.fillStyle=C.mut;x.font='bold 34px '+FF;x.fillText('📷 AI採点パーティゲーム　コレトッテ！',60,80);
   x.fillStyle=C.fg;x.font='bold 72px '+FF;x.fillText('🏆 最終結果',60,190);
-  rows.forEach((r,i)=>{const y=260+i*120;x.fillStyle=i?C.card:'#fff3e8';rpath(x,60,y,960,100,22);x.fill();x.strokeStyle=i?'#e6e1d8':C.acc;x.lineWidth=i?2:5;x.stroke();
+  rows.forEach((r,i)=>{const y=260+i*120;x.fillStyle=i?C.card:'#3a1c48';rpath(x,60,y,960,100,22);x.fill();x.strokeStyle=i?'#3d7880':C.acc;x.lineWidth=i?2:5;x.stroke();
     x.fillStyle=C.fg;x.font='bold 44px '+FF;x.fillText(['🥇','🥈','🥉'][i]||(i+1)+'位',90,y+65);
     x.font='42px '+FF;x.fillText(avTxt(pl(r.user_id).avatar)+r.nickname,230,y+65);
     x.textAlign='right';x.fillStyle=C.acc;x.font='bold 48px '+FF;x.fillText(r.total+'点',990,y+65);x.textAlign='left'});
